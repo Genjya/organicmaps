@@ -57,12 +57,18 @@ class NavigationController(
         val isRtl = topFrame.layoutDirection == View.LAYOUT_DIRECTION_RTL
         val sideInset = if (isRtl) insets.right else insets.left
         val startMargin = if (isFullWidthCard) sideInset else maxOf(minStartMargin, sideInset)
+        // The full-width card spans both parent edges, so an end padding would shrink it; the
+        // floating card layouts only need the opposite cutout cleared for the top-end speed limit.
+        val endInset = if (isRtl) insets.left else insets.right
+        val endPadding = if (isFullWidthCard) 0 else endInset
 
         // Full-width portrait card fills behind the status bar: no frame top padding; the card
         // takes the status-bar inset as internal padding (background up, content below).
         val framePaddingTop = if (isFullWidthCard) 0 else insets.top
-        if (topFrame.paddingStart != startMargin || topFrame.paddingTop != framePaddingTop) {
-            topFrame.setPaddingRelative(startMargin, framePaddingTop, 0, 0)
+        if (topFrame.paddingStart != startMargin || topFrame.paddingTop != framePaddingTop ||
+            topFrame.paddingEnd != endPadding
+        ) {
+            topFrame.setPaddingRelative(startMargin, framePaddingTop, endPadding, 0)
         }
         // Clear only the status bar (matches the scrim), not the full safe inset — a tall cutout gaps.
         val statusBarTop = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars()).top
