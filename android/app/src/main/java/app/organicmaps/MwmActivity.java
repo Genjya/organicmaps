@@ -623,7 +623,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
 
   private void refreshLightStatusBar()
   {
-    // White icons only over the full-width green card (portrait nav); dark over the light map elsewhere.
+    // White icons only over the full-width dark card (portrait nav); dark over the light map elsewhere.
     final boolean navOverCard =
         RoutingController.get().isNavigating() && getResources().getBoolean(R.bool.nav_full_width_card);
     UiUtils.setLightStatusBar(
