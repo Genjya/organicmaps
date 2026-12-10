@@ -29,7 +29,6 @@ protected:
 
   virtual std::vector<SearchSetPtr> ProcessToken(size_t tokenIdx) override;
   virtual uint8_t GetIntersectPriority(PredicateT predicateId) const override;
-  virtual uint8_t GetRankPriority(PredicateT predicateId) const override;
   virtual uint64_t GetIntersectionComplexity(PredicateT predA, uint64_t cmplA, PredicateT predB,
                                              uint64_t cmplB) const override;
 
